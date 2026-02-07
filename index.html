@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine for Maya 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ffafcc;
+            --hotpink: #ff4d6d;
+            --darkpink: #c9184a;
+            --light-bg: #ffeef2; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #444;
+        }
+
+        /* BACKGROUND FLOATING HEARTS */
+        .bg-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .bg-heart {
+            position: absolute; bottom: -50px;
+            background: var(--pink); transform: rotate(45deg);
+            opacity: 0.5; animation: floatUp var(--d) linear infinite;
+        }
+        .bg-heart::before, .bg-heart::after {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            background: inherit; border-radius: 50%;
+        }
+        .bg-heart::before { top: -50%; }
+        .bg-heart::after { left: -50%; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(45deg) scale(0); opacity: 0; }
+            20% { opacity: 0.5; scale: 1; }
+            100% { transform: translateY(-110vh) rotate(405deg) scale(1.2); opacity: 0; }
+        }
+
+        /* PAGE 1: ENVELOPE & LETTER */
+        .container { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+        .envelope { width: 90%; max-width: 420px; height: 280px; background: #fff; border-radius: 15px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .envelope::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(135deg, #ffc8dd, #ffafcc); clip-path: polygon(0 0, 100% 0, 50% 100%); z-index: 2; }
+        .envelope-content { position: absolute; top: 12%; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; z-index: 3; }
+        .envelope-content h1 { font-family: 'Dancing Script', cursive; color: #fff; font-size: 2.2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.1); }
+        .open-btn { padding: 12px 30px; border: none; border-radius: 50px; background: #fff; color: var(--hotpink); font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-top: 45px; }
+
+        .letter { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8); width: 92%; max-width: 400px; background: white; border-radius: 20px; padding: 40px 20px; text-align: center; box-shadow: 0 15px 45px rgba(0,0,0,0.15); transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; pointer-events: none; z-index: 10; }
+        .letter.open { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+        .letter h2 { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--hotpink); margin-bottom: 15px; }
+        
+        /* BUTTONS */
+        .btn-container { position: relative; height: 70px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .btn { padding: 12px 35px; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        #yesBtn { background: var(--hotpink); color: white; }
+        #noBtn { background: #eee; color: #666; position: absolute; transition: 0.2s ease; }
+        
+        /* GAME STYLES */
+        #gameWrapper { display: none; margin-top: 20px; }
+        #gameArea { 
+            width: 100%; height: 180px; background: #fff0f3; 
+            border-radius: 15px; position: relative; overflow: hidden; 
+            border: 2px dashed var(--pink); cursor: crosshair;
+        }
+        .falling-heart { position: absolute; font-size: 28px; cursor: pointer; user-select: none; transition: transform 0.1s; }
+        
+        .response-msg { margin-top: 15px; font-size: 0.95rem; color: var(--hotpink); font-weight: 500; min-height: 2em; }
+        #nextBtn { display: none; margin: 15px auto 0; background: #55efc4; color: #1e3799; border-radius: 50px; padding: 12px 30px; font-weight: 600; border: none; cursor: pointer; }
+
+        /* PAGE 2: GRID */
+        .week-page { display: none; min-height: 100vh; padding: 60px 20px; text-align: center; position: relative; z-index: 1; }
+        .heart-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 60px 30px; max-width: 1100px; margin: 40px auto; }
+        .heart-card { position: relative; width: 160px; height: 160px; cursor: pointer; display: flex; align-items: center; justify-content: center; animation: heartFloat 3s ease-in-out infinite; transition: 0.3s; }
+        @keyframes heartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .heart-shape { width: 90px; height: 90px; background: var(--hotpink); transform: rotate(45deg); position: absolute; transition: 0.3s; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3); }
+        .heart-shape::before, .heart-shape::after { content: ''; position: absolute; width: 90px; height: 90px; background: inherit; border-radius: 50%; }
+        .heart-shape::before { top: -45px; left: 0; }
+        .heart-shape::after { left: -45px; top: 0; }
+        .lock-text { position: absolute; z-index: 5; color: white; font-weight: 600; font-size: 0.9rem; }
+        
+        /* MODAL */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(5px); }
+        .message-box { background: white; width: 100%; max-width: 450px; padding: 35px 25px; border-radius: 25px; text-align: center; position: relative; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        .message-box h3 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--hotpink); margin-bottom: 15px; border-bottom: 2px solid var(--light-bg); padding-bottom: 10px; }
+        .message-box p { font-size: 0.95rem; line-height: 1.6; color: #444; margin-bottom: 25px; }
+        .close-msg { background: var(--hotpink); color: white; border: none; padding: 10px 30px; border-radius: 50px; font-weight: 600; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <div class="container" id="page1">
+        <div class="envelope" id="envelope">
+            <div class="envelope-content">
+                <h1>For Maya 💌</h1>
+                <button class="open-btn" onclick="openLetter()">Open Letter</button>
+            </div>
+        </div>
+
+        <div class="letter" id="letter">
+            <h2 id="letterTitle">Will you be my Valentine, Maya? ❤️</h2>
+            
+            <div id="quizSection">
+                <div class="btn-container">
+                    <button id="yesBtn" class="btn" onclick="yesClicked()">Yes 💕</button>
+                    <button id="noBtn" class="btn" onmouseover="moveNo()" ontouchstart="moveNo()">No 🙈</button>
+                </div>
+            </div>
+
+            <div class="response-msg" id="responseMsg"></div>
+
+            <div id="gameWrapper">
+                <p style="font-size: 0.9rem; margin-bottom: 10px; color: #666;">Wait! You need to collect 3 hearts to unlock the secret... 💖</p>
+                <div id="gameArea"></div>
+            </div>
+            
+            <button id="nextBtn" onclick="goNext()">Open My Hearts 💖</button>
+        </div>
+    </div>
+
+    <div class="week-page" id="page2">
+        <h1 style="font-family:'Dancing Script'; color:var(--hotpink); font-size:3rem; margin-bottom:10px;">For My Maya 💕</h1>
+        <div class="heart-grid" id="heartGrid"></div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeOverlay(event)">
+        <div class="message-box" id="messageBox">
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p>
+            <button class="close-msg" onclick="document.getElementById('overlay').style.display='none'">Back to Hearts 💖</button>
+        </div>
+    </div>
+
+    <script>
+        // Background Animation
+        const bg = document.getElementById('bgHearts');
+        for(let i=0; i<30; i++) {
+            const h = document.createElement('div');
+            h.className = 'bg-heart';
+            const size = Math.random() * 20 + 10;
+            h.style.width = size + 'px'; h.style.height = size + 'px';
+            h.style.left = Math.random() * 100 + '%';
+            h.style.setProperty('--d', (Math.random() * 6 + 4) + 's');
+            h.style.animationDelay = Math.random() * 5 + 's';
+            bg.appendChild(h);
+        }
+
+        let noCount = 0;
+        let heartsCaught = 0;
+        const targetHearts = 3;
+
+        function openLetter() {
+            document.getElementById('letter').classList.add('open');
+            document.getElementById('envelope').style.opacity = "0.2";
+        }
+
+        function moveNo() {
+            noCount++;
+            const msgEl = document.getElementById('responseMsg');
+            const noBtn = document.getElementById('noBtn');
+            const msgs = ["Hmm… are you sure?😌💗",  "That button looks suspicious… try again 😏💖", "Okay now you’re just teasing me 😭💕","No more 'No' 😌💘"];
+            if(noCount <= 4) msgEl.innerText = msgs[noCount-1];
+            if(noCount >= 4) noBtn.style.display = "none";
+            else {
+                noBtn.style.transform = `translate(${Math.random() * 180 - 90}px, ${Math.random() * 100 - 50}px)`;
+            }
+        }
+
+        function yesClicked() {
+            document.getElementById('quizSection').style.display = "none";
+            document.getElementById('responseMsg').innerText = "I knew it! 💖 But first...";
+            document.getElementById('letterTitle').innerText = `Hearts Caught: 0 / ${targetHearts}`;
+            document.getElementById('gameWrapper').style.display = "block";
+            startHeartGame();
+        }
+
+        function startHeartGame() {
+            const area = document.getElementById('gameArea');
+            const gameInterval = setInterval(() => {
+                if (heartsCaught >= targetHearts) {
+                    clearInterval(gameInterval);
+                    document.getElementById('gameWrapper').style.display = "none";
+                    document.getElementById('responseMsg').innerText = "Unlocked! Happy Valentine's Day Maya. ❤️";
+                    document.getElementById('letterTitle').innerText = "All Hearts Collected! ✨";
+                    document.getElementById('nextBtn').style.display = "block";
+                    return;
+                }
+
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 85 + '%';
+                heart.style.top = '-40px';
+                area.appendChild(heart);
+
+                let pos = -40;
+                const fall = setInterval(() => {
+                    pos += 2.5; 
+                    heart.style.top = pos + 'px';
+                    if (pos > 180) {
+                        clearInterval(fall);
+                        heart.remove();
+                    }
+                }, 20);
+
+                heart.onclick = () => {
+                    heartsCaught++;
+                    heart.innerHTML = '💖';
+                    document.getElementById('letterTitle').innerText = `Hearts Caught: ${heartsCaught} / ${targetHearts}`;
+                    setTimeout(() => heart.remove(), 100);
+                    clearInterval(fall);
+                };
+            }, 900);
+        }
+
+        function goNext() {
+            document.getElementById('page1').style.display = "none";
+            document.getElementById('page2').style.display = "block";
+        }
+
+        const data = [
+            ["Rose Day", "Mero jindagi ko sabai bhanda sundar gulab timi hau Happy Rose Day maya 🌹"],
+            ["Propose Day", "7 barsha ma dherai kura badliyo, tara mero timi prati ko maya kailei badliyena timi mero hijo thiyau, aaja chau, ani bholi pani rahi rahanechau Happy Propose Day maya 💍"],
+            ["Chocolate Day", "Duniya ko sabai bhanda guliyo chocolate pani timro muskan agadi phikalo lagcha Happy Chocolate Day mero maya 🍫"],
+            ["Teddy Day", "Yo Teddy dherai soft cha tara timro gala bhanda soft chaina Ke ma yo teddy ko sato timro gala chumma garna pauchu? Happy Teddy Day baby 🧸"],
+            ["Promise Day", "7 barsa vayesakexa herda herdai aaba 7 fera garerw mero maya ko seudo ma sindur halerw 7 janma samman tmrai hune bacha garxu mero mayalai sadhai khusi rakhxu rw chayeko sabai khusi rw maya mah dinxu mero bacha vayo Happy Promise Day maya 💍"],
+            ["Hug Day", "Dherai kura haru sabda ma bhanna sakincha tara kehi kura haru angalo le matrai bujhauna sakcha ma timilai sadhai yesari nai angalo halera rakna chahanchu jaha timile mero mutu ko dhadkan ma afno lagi maya matrai sunnechau Happy Hug Day mero maya 🫂"],
+            ["Kiss Day", "Hami bicha dherai duri bhaye pani mero yo maya bhariyeko chumma hawa sangai timi samma pathaudai chu aakha chimlera mahasus gara hai Happy Kiss Day mero maya 💋"],
+            ["Valentine's Day", "Valentine's Day ko dherai maya hami bicha ko yo duri ta kebal hami baseko thau ko matrai ho hamro maya ko haina hami aaile tadha bhaye pani mero jindagi ko sabai bhanda sundar bhag timi nai hau 7 barsha dekhi ko yo yatra ma hami dherai badliyau hola tara mero timi prati ko maya ani biswas jhan gahiro bhayera gayeko cha harek rati aakha chimlda ma timilai nai afno cheu ma pauchu yo duri le hamilai ekarkako mahatwa jhan dherai bujhayeko cha ma bacha garchu ma timro tyo haat sadhai ko lagi samatisakemo chu ani hamro baki jindagi yo bhanda pani sundar banaune chu I love you more than words can ever say mero payri maya Happy Valentine’s Day❤️"]
+        ];
+
+        const grid = document.getElementById('heartGrid');
+        data.forEach((d) => {
+            const card = document.createElement('div');
+            card.className = 'heart-card';
+            card.innerHTML = `<div class="heart-shape"></div><div class="lock-text">Tap 💖</div>`;
+            card.onclick = () => showMessage(d[0], d[1]);
+            grid.appendChild(card);
+        });
+
+        function showMessage(title, text) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('overlay').style.display = 'flex';
+        }
+
+        function closeOverlay(e) {
+            if(e.target.id === 'overlay') document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
